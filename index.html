@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pardus ETAP | MEB Etkileşimli Tahta Arayüzü Tanıtımı</title>
+  <meta name="description" content="MEB okullarında etkileşimli tahtalarda kullanılan Pardus ETAP arayüzü, ETA Panel, ETA Kalem, sanal klavye ve güvenli oturum özelliklerinin interaktif tanıtımı." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#simulator">Simülatöre Atla</a>
+
+  <!-- Üst Gezinme Çubuğu -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Pardus ETAP Ana Sayfa">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+            <path d="M10 22V10h7.2c3 0 4.8 1.7 4.8 4.3S20.2 18.6 17.2 18.6H13.5V22H10zm3.5-6.2h3.4c1.2 0 1.9-.6 1.9-1.5s-.7-1.5-1.9-1.5h-3.4v3z" fill="#F59E0B"/>
+            <circle cx="22.5" cy="21.5" r="2.5" fill="#38BDF8"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Pardus ETAP</strong>
+          <small>Etkileşimli Tahta Arayüzü</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Menü">
+        <a href="#simulator">Canlı Simülatör</a>
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#surumler">ETAP 19 &amp; 23</a>
+        <a href="#rehber">Öğretmen Rehberi</a>
+        <a href="#sss">SSS</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Tema Değiştir" title="Koyu / Açık Tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <a href="#simulator" class="btn btn-primary btn-sm">Arayüzü Dene</a>
+        <button id="mobileMenuBtn" class="icon-btn mobile-only" type="button" aria-label="Menüyü Aç" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="mobile-nav" hidden>
+      <a href="#simulator">Canlı Simülatör</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#surumler">ETAP 19 &amp; 23</a>
+      <a href="#rehber">Öğretmen Rehberi</a>
+      <a href="#sss">SSS</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Bölümü -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill">
+            <span class="pill-dot"></span>
+            TÜBİTAK ULAKBİM • MEB FATİH Projesi Uyumlu
+          </div>
+          <h1>Sınıfınızın Dokunmatik Gücü: <span class="gradient-text">Pardus ETAP</span></h1>
+          <p class="hero-desc">
+            Millî Eğitim Bakanlığı okullarındaki etkileşimli tahtalar için özel olarak geliştirilen
+            <strong>Pardus ETAP (Etkileşimli Tahta Arayüzü Projesi)</strong>; dokunmatik ergonomisi,
+            hızlı <em>ETA Panel</em> araçları, akıllı sanal klavyesi ve güvenli oturum yönetimi ile
+            ders anlatımını zahmetsiz hâle getirir.
+          </p>
+          <div class="hero-cta">
+            <a href="#simulator" class="btn btn-primary btn-lg">
+              <span>İnteraktif Tahtayı Dene</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+            <a href="#ozellikler" class="btn btn-ghost btn-lg">Özellikleri İncele</a>
+          </div>
+          <ul class="hero-stats" aria-label="Temel Göstergeler">
+            <li>
+              <strong>%100</strong>
+              <span>Açık Kaynak &amp; Yerli</span>
+            </li>
+            <li>
+              <strong>Faz 1-2-3</strong>
+              <span>Tahta Donanım Uyumu</span>
+            </li>
+            <li>
+              <strong>ETAP 23</strong>
+              <span>Göz Dostu Modern Tema</span>
+            </li>
+            <li>
+              <strong>0 ₺</strong>
+              <span>Lisans Maliyeti</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="board-preview-card">
+            <div class="board-bezel">
+              <div class="board-mini-screen">
+                <div class="mini-eta-panel">
+                  <span class="mini-dot amber"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot"></span>
+                  <span class="mini-dot cyan"></span>
+                </div>
+                <div class="mini-workspace">
+                  <div class="mini-topbar">
+                    <span>ETAP 23 • Fen Bilimleri 7/A</span>
+                    <span>10:42</span>
+                  </div>
+                  <div class="mini-cards">
+                    <div class="mini-widget">
+                      <span class="tag">ETA Kalem</span>
+                      <p>Ekran üzerine anında çizim ve beyaz tahta aktarımı</p>
+                    </div>
+                    <div class="mini-widget">
+                      <span class="tag cyan">QR / USB / PIN</span>
+                      <p>Saniyeler içinde güvenli öğretmen oturumu</p>
+                    </div>
+                    <div class="mini-widget wide">
+                      <span class="tag emerald">Teneffüs Modu</span>
+                      <p>Ders aralarında kontrollü erişim ve ekran karartma</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="board-stand" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Canlı İnteraktif Simülatör -->
+    <section id="simulator" class="section simulator-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Etkileşimli Deneyim</span>
+          <h2>Pardus ETAP 23 Arayüzünü Canlı Deneyin</h2>
+          <p>
+            Sol kenardaki <strong>ETA Panel</strong> düğmelerini kullanarak menüyü açın, ekran üzerine
+            <strong>ETA Kalem</strong> ile çizim yapın, <strong>ETA Klavye</strong> ile yazı yazın veya
+            <strong>Ekran Karartma / Perde</strong> aracını test edin.
+          </p>
+        </div>
+
+        <div class="sim-controls-bar">
+          <div class="sim-hints">
+            <span class="hint-badge">İpucu: Kalemi açıp tahta üzerine çizebilirsiniz</span>
+          </div>
+          <div class="sim-quick-actions">
+            <button id="togglePanelSideBtn" class="btn btn-outline btn-sm" type="button">
+              Paneli Sağa / Sola Al
+            </button>
+            <button id="resetSimBtn" class="btn btn-outline btn-sm" type="button">
+              Tahtayı Sıfırla
+            </button>
+          </div>
+        </div>
+
+        <!-- Etkileşimli Tahta Çerçevesi -->
+        <div id="etapBoard" class="etap-board" data-panel-side="left">
+          <!-- ETA Panel (Özel Araç Çubuğu) -->
+          <aside class="eta-panel" aria-label="ETA Panel Araç Çubuğu">
+            <button class="eta-btn active" data-tool="menu" title="ETA Menü (Uygulamalar)" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              <span>Menü</span>
+            </button>
+
+            <button class="eta-btn" data-tool="pen" title="ETA Kalem (Ekran Üzerine Çizim)" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+              <span>Kalem</span>
+            </button>
+
+            <button class="eta-btn" data-tool="keyboard" title="ETA Klavye (Sanal Klavye)" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/>
+              </svg>
+              <span>Klavye</span>
+            </button>
+
+            <button class="eta-btn" data-tool="curtain" title="Kısmi Perde / Odak Modu" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18"/>
+              </svg>
+              <span>Perde</span>
+            </button>
+
+            <button class="eta-btn" data-tool="blackout" title="Tam Ekran Karartma" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="2" y1="2" x2="22" y2="22"/>
+              </svg>
+              <span>Karart</span>
+            </button>
+
+            <button class="eta-btn" data-tool="workspace" title="Çoklu Tahta Değiştir" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="13" height="11" rx="2"/><path d="M9 19h11a2 2 0 0 0 2-2V9"/>
+              </svg>
+              <span id="workspaceBadge">Tahta 1</span>
+            </button>
+
+            <div class="eta-spacer"></div>
+
+            <button class="eta-btn danger" data-tool="lock" title="Tahtayı Kilitle (QR / USB / PIN)" type="button">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Kilitle</span>
+            </button>
+          </aside>
+
+          <!-- Tahta Masaüstü Alanı -->
+          <div class="etap-desktop" id="etapDesktop">
+            <!-- Üst Durum Çubuğu -->
+            <div class="desktop-statusbar">
+              <div class="status-left">
+                <span class="status-chip">Pardus ETAP 23</span>
+                <span id="activeAppLabel" class="status-muted">Masaüstü 1 • Ders Sunumu</span>
+              </div>
+              <div class="status-right">
+                <span class="status-muted" id="simClock">10:45</span>
+                <span class="status-chip ok">Öğretmen Oturumu Açık</span>
+              </div>
+            </div>
+
+            <!-- Masaüstü İçeriği (Çalışma Alanı 1 ve 2) -->
+            <div class="desktop-stage" id="workspace1">
+              <div class="lesson-window">
+                <div class="window-bar">
+                  <div class="window-dots"><span></span><span></span><span></span></div>
+                  <span class="window-title">Fen Bilimleri — Güneş Sistemi ve Gezegenler.odp</span>
+                  <span class="window-badge">LibreOffice Impress</span>
+                </div>
+                <div class="window-body">
+                  <div class="lesson-slide">
+                    <div class="slide-header">
+                      <span class="slide-tag">7. Sınıf • Ünite 1</span>
+                      <h3>Güneş Sistemi ve Ötesi</h3>
+                    </div>
+                    <p>
+                      Öğretmenler ders materyalleri üzerinde <strong>ETA Kalem</strong> ile doğrudan
+                      işaretleme yapabilir, önemli kavramların altını çizebilir ve ekran görüntüsünü kaydedebilir.
+                    </p>
+                    <div class="slide-input-row">
+                      <label for="simNoteInput" class="sr-only">Tahta Notu</label>
+                      <input id="simNoteInput" type="text" value="Ders Notu: " placeholder="Buraya dokunup ETA Klavye ile yazın..." readonly />
+                      <button id="openKbFromInput" class="btn btn-primary btn-sm" type="button">Klavye Aç</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="desktop-stage hidden" id="workspace2">
+              <div class="lesson-window whiteboard-style">
+                <div class="window-bar">
+                  <div class="window-dots"><span></span><span></span><span></span></div>
+                  <span class="window-title">Masaüstü 2 — Beyaz Tahta / Geometri Alanı</span>
+                  <span class="window-badge">Çoklu Tahta</span>
+                </div>
+                <div class="window-body grid-paper">
+                  <div class="geometry-hint">
+                    <h3>Çoklu Çalışma Alanı (Tahta 2)</h3>
+                    <p>
+                      Sunumunuzu kapatmadan ikinci tahtaya geçip <strong>ETA Kalem</strong> ile
+                      örnek soru çözümü veya şekil çizimi yapabilirsiniz.
+                    </p>
+                    <div class="geo-shapes" aria-hidden="true">
+                      <svg viewBox="0 0 260 90" width="260" height="90" fill="none">
+                        <polygon points="20,75 85,15 130,75" stroke="#0EA5E9" stroke-width="2.5" fill="rgba(14,165,233,0.12)"/>
+                        <circle cx="195" cy="45" r="28" stroke="#F59E0B" stroke-width="2.5" fill="rgba(245,158,11,0.12)"/>
+                        <text x="68" y="84" fill="#94A3B8" font-size="11">a² + b² = c²</text>
+                        <text x="176" y="84" fill="#94A3B8" font-size="11">A = πr²</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETA Menü Açılır Penceresi -->
+            <div id="etaMenuPopup" class="eta-menu-popup" hidden>
+              <div class="eta-menu-header">
+                <strong>ETA Uygulamaları</strong>
+                <span>Pardus ETAP 23</span>
+              </div>
+              <div class="eta-app-grid">
+                <button class="eta-app-item" data-launch="Fen Bilimleri Sunumu" type="button">
+                  <span class="app-ico amber">LP</span>
+                  <span>LibreOffice</span>
+                </button>
+                <button class="eta-app-item" data-launch="EBA Eğitim Portalı" type="button">
+                  <span class="app-ico cyan">EB</span>
+                  <span>EBA Tarayıcı</span>
+                </button>
+                <button class="eta-app-item" data-launch="GeoGebra Matematik" type="button">
+                  <span class="app-ico emerald">GG</span>
+                  <span>GeoGebra</span>
+                </button>
+                <button class="eta-app-item" data-launch="Pardus Yazılım Merkezi" type="button">
+                  <span class="app-ico violet">YM</span>
+                  <span>Yazılım Merkezi</span>
+                </button>
+                <button class="eta-app-item" data-launch="Z-Kitap Oynatıcı" type="button">
+                  <span class="app-ico rose">ZK</span>
+                  <span>Z-Kitap</span>
+                </button>
+                <button class="eta-app-item" data-launch="Sistem & Dokunmatik Ayarları" type="button">
+                  <span class="app-ico slate">AY</span>
+                  <span>Ayarlar</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ETA Kalem Canvas Katmanı -->
+            <canvas id="etaCanvas" class="eta-canvas" aria-label="ETA Kalem Çizim Alanı"></canvas>
+
+            <!-- ETA Kalem Araç Kutusu -->
+            <div id="penToolbar" class="pen-toolbar" hidden>
+              <div class="pen-colors" role="group" aria-label="Kalem Renkleri">
+                <button class="color-swatch active" data-color="#F59E0B" style="--swatch:#F59E0B" title="Sarı / Kehribar" type="button"></button>
+                <button class="color-swatch" data-color="#38BDF8" style="--swatch:#38BDF8" title="Mavi" type="button"></button>
+                <button class="color-swatch" data-color="#EF4444" style="--swatch:#EF4444" title="Kırmızı" type="button"></button>
+                <button class="color-swatch" data-color="#22C55E" style="--swatch:#22C55E" title="Yeşil" type="button"></button>
+                <button class="color-swatch" data-color="#FFFFFF" style="--swatch:#FFFFFF" title="Beyaz" type="button"></button>
+              </div>
+              <div class="pen-divider"></div>
+              <button class="pen-mode-btn active" data-mode="pen" type="button">Kalem</button>
+              <button class="pen-mode-btn" data-mode="highlighter" type="button">Fosforlu</button>
+              <button class="pen-mode-btn" data-mode="eraser" type="button">Silgi</button>
+              <button id="toggleWhiteboardBg" class="pen-mode-btn" type="button">Beyaz Tahta</button>
+              <button id="clearCanvasBtn" class="pen-mode-btn danger" type="button">Temizle</button>
+            </div>
+
+            <!-- Kısmi Perde Katmanı -->
+            <div id="curtainOverlay" class="curtain-overlay" hidden>
+              <div class="curtain-handle" id="curtainHandle">
+                <span>Kısmi Perde — Sürükle veya Aşağı/Yukarı Ayarla</span>
+                <div class="curtain-btns">
+                  <button id="curtainUpBtn" type="button" title="Perdeyi Yukarı Çek">▲</button>
+                  <button id="curtainDownBtn" type="button" title="Perdeyi Aşağı İndir">▼</button>
+                  <button id="curtainCloseBtn" type="button" title="Perdeyi Kapat">✕</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tam Ekran Karartma Katmanı -->
+            <div id="blackoutOverlay" class="blackout-overlay" hidden>
+              <div class="blackout-card">
+                <span class="pill">Ekran Karartma Aktif</span>
+                <h3>Öğrenci Dikkati Sınıfta</h3>
+                <p>Cihazı kapatmadan ekran görüntüsü geçici olarak gizlendi.</p>
+                <button id="exitBlackoutBtn" class="btn btn-primary" type="button">Ekranı Tekrar Aç</button>
+              </div>
+            </div>
+
+            <!-- Kilit / Oturum Açma Simülasyonu -->
+            <div id="lockOverlay" class="lock-overlay" hidden>
+              <div class="lock-card">
+                <div class="lock-qr" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="68" height="68" fill="none">
+                    <rect x="4" y="4" width="22" height="22" rx="3" stroke="#F59E0B" stroke-width="4"/>
+                    <rect x="11" y="11" width="8" height="8" fill="#F59E0B"/>
+                    <rect x="38" y="4" width="22" height="22" rx="3" stroke="#F59E0B" stroke-width="4"/>
+                    <rect x="45" y="11" width="8" height="8" fill="#F59E0B"/>
+                    <rect x="4" y="38" width="22" height="22" rx="3" stroke="#F59E0B" stroke-width="4"/>
+                    <rect x="11" y="45" width="8" height="8" fill="#F59E0B"/>
+                    <path d="M38 38h8v8h-8zm14 0h8v8h-8zm-14 14h8v8h-8zm14 8h8" stroke="#38BDF8" stroke-width="4"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="tag cyan">ETA Kilit • Güvenli Oturum</span>
+                  <h3>Tahta Kilitlendi</h3>
+                  <p>Gerçek tahtada <strong>QR Kod</strong>, <strong>USB Anahtar</strong> veya <strong>Çevrimdışı PIN</strong> ile açılır.</p>
+                  <div class="lock-actions">
+                    <button id="unlockBoardBtn" class="btn btn-primary btn-sm" type="button">Öğretmen Oturumuyla Aç</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETA Sanal Klavye -->
+            <div id="etaKeyboard" class="eta-keyboard" hidden aria-label="ETA Sanal Klavye">
+              <div class="kb-header">
+                <span>ETA Klavye — Türkçe Q</span>
+                <div class="kb-controls">
+                  <button id="kbClearInput" type="button">Metni Temizle</button>
+                  <button id="kbCloseBtn" type="button">Gizle ✕</button>
+                </div>
+              </div>
+              <div class="kb-rows" id="kbRows"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Temel Özellikler -->
+    <section id="ozellikler" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Neden Pardus ETAP?</span>
+          <h2>Sınıf İçi İhtiyaçlara Göre Tasarlanmış Arayüz</h2>
+          <p>Standart masaüstü sistemlerinden farklı olarak her bileşen dokunmatik tahta başında ayakta ders anlatan öğretmenler için optimize edilmiştir.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon amber">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="6" height="18" rx="2"/><path d="M13 7h8M13 12h8M13 17h5"/>
+              </svg>
+            </div>
+            <h3>ETA Panel (Hızlı Erişim)</h3>
+            <p>Ekranın sol veya sağ kenarına konumlanabilen akıllı yan panel; tek dokunuşla menü, ses, parlaklık, kalem ve ekran karartmaya ulaşmanızı sağlar.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+              </svg>
+            </div>
+            <h3>ETA Kalem &amp; Beyaz Tahta</h3>
+            <p>PDF, sunum, tarayıcı veya masaüstü fark etmeksizin her görüntünün üzerine çizim yapın; seçili alanı anında beyaz tahtaya aktarın ve kaydedin.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon emerald">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 10h12M8 14h8"/>
+              </svg>
+            </div>
+            <h3>Otomatik ETA Klavye</h3>
+            <p>Metin giriş alanına dokunduğunuz anda otomatik açılır. Türkçe Q/F desteği, tablet/tam ekran modu ve şeffaflık ayarı sunar.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon violet">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3>QR Kod, USB &amp; PIN ile Giriş</h3>
+            <p>Öğretmenler şifre yazmakla vakit kaybetmeden mobil uygulama üzerinden QR kod okutarak, USB anahtarla veya çevrimdışı PIN ile oturum açar.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon rose">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <h3>Teneffüs Modu &amp; Karartma</h3>
+            <p>Ders aralarında öğrencilerin erişebileceği içerikleri sınırlandırın; kısmi perde veya tam karartma ile sınıf odağını kolayca yönetin.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon sky">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>
+              </svg>
+            </div>
+            <h3>Çoklu Tahta &amp; Dokunma Jestleri</h3>
+            <p>Ayrı ders materyallerini farklı sanal tahtalarda açık tutun. İki parmakla yakınlaştırma ve uzun basarak sağ tık açma doğal olarak çalışır.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETAP 19 ve ETAP 23 Karşılaştırması -->
+    <section id="surumler" class="section alt-surface">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Sürüm Gelişimi</span>
+          <h2>ETAP 19 ve ETAP 23 Karşılaştırması</h2>
+          <p>Okullarda yaygın olarak kullanılan kararlı ETAP 19 ile yeni nesil ETAP 23 arasındaki temel farklar.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-head">
+              <span class="badge-muted">Klasik Kararlı</span>
+              <h3>Pardus ETAP 19</h3>
+              <p>XFCE tabanlı, hafif ve eski nesil donanımlarda dahi yüksek performans sunan sürüm.</p>
+            </div>
+            <ul class="check-list">
+              <li>XFCE masaüstü altyapısı ile düşük RAM tüketimi</li>
+              <li>Faz 1, Faz 2 ve Faz 3 tahtalarla tam dokunmatik HID uyumu</li>
+              <li>Temel ETA Panel, ETA Klavye ve Ekran Karartma araçları</li>
+              <li>LiderAhenk merkezi yönetim desteği</li>
+            </ul>
+            <div class="specs-box">
+              <strong>Önerilen Gereksinim:</strong> 64-bit işlemci, en az 2 GB RAM, 25 GB disk alanı
+            </div>
+          </div>
+
+          <div class="compare-card featured">
+            <div class="compare-head">
+              <span class="badge-amber">Güncel Sürüm</span>
+              <h3>Pardus ETAP 23</h3>
+              <p>Sınıf ortamının dinamiklerine göre yenilenmiş, göz dostu koyu temalı modern arayüz.</p>
+            </div>
+            <ul class="check-list">
+              <li>Göz yorgunluğunu azaltan varsayılan koyu tema ve yeni duvar kağıtları</li>
+              <li>İnternet kesintilerinde bile çalışan <strong>Çevrimdışı PIN</strong> ile oturum açma</li>
+              <li>Geliştirilmiş <strong>ETA Kalem</strong> (özelleştirilebilir renkler, beyaz tahta aktarımı)</li>
+              <li>Teneffüs Modu, QR/USB girişi ve güncellenmiş Pardus Yazılım Merkezi</li>
+            </ul>
+            <div class="specs-box">
+              <strong>Donanım Desteği:</strong> FATİH Faz 1, Faz 2, Faz 3 &amp; yeni nesil etkileşimli tahtalar
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Öğretmen ve BTR Rehberi -->
+    <section id="rehber" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Adım Adım Kullanım</span>
+          <h2>Öğretmenler ve BTR İçin Hızlı Rehber</h2>
+          <p>Sınıf içinde en sık karşılaşılan senaryolar için pratik kullanım adımları.</p>
+        </div>
+
+        <div class="guide-tabs" role="tablist" aria-label="Kullanım Rehberi Sekmeleri">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="ders-oncesi" type="button">1. Ders Öncesi Giriş</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="ders-ani" type="button">2. Ders Anında Araçlar</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="teneffus" type="button">3. Teneffüs &amp; Güvenlik</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="uygulamalar" type="button">4. Z-Kitap &amp; Yazılımlar</button>
+        </div>
+
+        <div class="guide-panel">
+          <div class="tab-content active" id="tab-ders-oncesi">
+            <h3>Tahtayı Saniyeler İçinde Açın</h3>
+            <ol class="step-list">
+              <li><strong>QR Kod ile Giriş:</strong> Tahta kilit ekranındaki QR kodu telefonunuzdaki yetkili MEB/ETA mobil uygulamasıyla okutarak parolanızı yazmadan oturum açın.</li>
+              <li><strong>USB Anahtar / PIN:</strong> Okul BTR öğretmeniniz tarafından tanımlanan USB anahtarınızı takabilir veya ETAP 23’te çevrimdışı PIN kodunuzu kullanabilirsiniz.</li>
+              <li><strong>Hızlı Başlangıç:</strong> Oturum açıldığında ETA Panel ekran kenarında hazır bekler.</li>
+            </ol>
+          </div>
+
+          <div class="tab-content" id="tab-ders-ani" hidden>
+            <h3>Anlatımı Etkileşimli Hâle Getirin</h3>
+            <ol class="step-list">
+              <li><strong>Her Şeyin Üzerine Çizin:</strong> PDF veya sunum açıkken ETA Panelden Kalem aracını seçip önemli yerlerin altını çizin.</li>
+              <li><strong>Kısmi Perde Kullanın:</strong> Soru çözümlerinde cevabı gizlemek için perdeyi aşağı/yukarı kaydırarak aşamalı gösterim yapın.</li>
+              <li><strong>Çoklu Tahta Geçişi:</strong> Sunumu kapatmadan Masaüstü 2’ye geçip boş beyaz tahta üzerinde ek örnek çözün.</li>
+            </ol>
+          </div>
+
+          <div class="tab-content" id="tab-teneffus" hidden>
+            <h3>Ders Arasında Kontrolü Koruyun</h3>
+            <ol class="step-list">
+              <li><strong>Ekran Karartma:</strong> Kısa molalarda veya sözlü açıklamalarda tahtayı kapatmadan ekranı karartarak dikkati toplayın.</li>
+              <li><strong>Teneffüs Modu:</strong> Teneffüste öğrencilerin yalnızca izin verilen eğitsel içeriklere erişmesini sağlayın.</li>
+              <li><strong>Güvenli Çıkış:</strong> Dersten çıkarken panelden kilitle düğmesine basarak kişisel dosyalarınızı ve oturumunuzu koruyun.</li>
+            </ol>
+          </div>
+
+          <div class="tab-content" id="tab-uygulamalar" hidden>
+            <h3>Eğitim Uygulamaları ve Z-Kitaplar</h3>
+            <ol class="step-list">
+              <li><strong>Pardus Yazılım Merkezi:</strong> GeoGebra, LibreOffice, GIMP, Stellarium ve açık kaynaklı yüzlerce eğitim aracını tek tıkla kurun.</li>
+              <li><strong>Z-Kitap Uyumluluğu:</strong> Yayınevlerinin Linux/Pardus uyumlu z-kitaplarını doğrudan çalıştırın; Windows tabanlı z-kitaplar için BTR desteğiyle Wine uyumluluk katmanını kullanın.</li>
+              <li><strong>Merkezi Yönetim:</strong> Okul genelindeki güncellemeler ve ayarlar LiderAhenk üzerinden tek merkezden yönetilebilir.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sıkça Sorulan Sorular -->
+    <section id="sss" class="section alt-surface">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Merak Edilenler</span>
+          <h2>Sıkça Sorulan Sorular</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Pardus ETAP üzerinde PowerPoint (.pptx) ve Word (.docx) dosyalarım açılır mı?</summary>
+            <p>Evet. Pardus ETAP içinde kurulu gelen <strong>LibreOffice</strong> paketi sayesinde Microsoft Office uzantılı sunum, belge ve tablolarınızı doğrudan açabilir, düzenleyebilir ve PDF olarak dışa aktarabilirsiniz.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>İnternet kesildiğinde QR kod olmadan tahtayı açabilir miyim?</summary>
+            <p>Evet. Pardus ETAP 23 ile birlikte gelen <strong>Çevrimdışı PIN</strong> desteği sayesinde ağ bağlantısı olmasa bile önceden belirlediğiniz PIN veya USB anahtar ile oturum açabilirsiniz.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Yayınevlerinin Z-Kitap uygulamaları Pardus ETAP’ta çalışıyor mu?</summary>
+            <p>Çoğu yayınevi artık doğrudan Pardus/Linux (.deb veya AppImage) uyumlu z-kitap sürümü sunmaktadır. Yalnızca Windows için derlenmiş z-kitaplar ise sistemde yer alan uyumluluk araçları (Wine vb.) ile çalıştırılabilmektedir.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Sağ tık menüsünü fare olmadan dokunmatik ekranda nasıl açarım?</summary>
+            <p>Ekranda istediğiniz noktaya parmağınızla kısa bir süre basılı tuttuğunuzda (uzun dokunuş jesti) sağ tık bağlam menüsü otomatik olarak açılır.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <strong>Pardus ETAP Arayüz Tanıtımı</strong>
+        <p>MEB okullarındaki etkileşimli tahta kullanımını desteklemek ve öğretmenlere arayüzü pratik biçimde tanıtmak amacıyla hazırlanmış eğitim ve bilgilendirme sayfasıdır.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Resmî Kaynaklar</h4>
+        <a href="https://etap.org.tr" target="_blank" rel="noopener noreferrer">etap.org.tr — Resmî ETAP Portalı</a>
+        <a href="https://www.pardus.org.tr" target="_blank" rel="noopener noreferrer">pardus.org.tr — Pardus Ana Sayfa</a>
+        <a href="https://www.eba.gov.tr" target="_blank" rel="noopener noreferrer">eba.gov.tr — Eğitim Bilişim Ağı</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Açık kaynak topluluğu ve eğitim için hazırlanmıştır.</span>
+      <a href="#top">Yukarı Dön ↑</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1466 @@
+/* ==========================================================================
+   Pardus ETAP Arayüz Tanıtımı - Tasarım Sistemi & Stiller
+   ========================================================================== */
+
+:root {
+  --bg: #0b1120;
+  --bg-alt: #0f172a;
+  --surface: #111c33;
+  --surface-2: #172542;
+  --border: rgba(148, 163, 184, 0.16);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.15);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.15);
+  --emerald: #22c55e;
+  --rose: #fb7185;
+  --violet: #a78bfa;
+  --shadow-lg: 0 24px 60px rgba(2, 6, 23, 0.55);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+}
+
+html[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-alt: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --cyan: #0284c7;
+  --cyan-soft: rgba(2, 132, 199, 0.12);
+  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 12px;
+  z-index: 999;
+  background: var(--amber);
+  color: #0f172a;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 16px;
+}
+
+.container {
+  width: min(1160px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Üst Gezinme Çubuğu
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 70px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-badge {
+  display: grid;
+  place-items: center;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.brand-text small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.main-nav a {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.18s ease;
+}
+
+.main-nav a:hover {
+  color: var(--amber);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.icon-btn:hover {
+  border-color: var(--amber);
+}
+
+html[data-theme="dark"] .icon-moon,
+html[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+  gap: 0.5rem;
+}
+
+.mobile-nav a {
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.mobile-nav a:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Düğmeler ve Etiketler
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-sm {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.86rem;
+}
+
+.btn-lg {
+  padding: 0.85rem 1.35rem;
+  font-size: 0.98rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f59e0b, #eab308);
+  color: #0f172a;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.24);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-ghost:hover,
+.btn-outline:hover {
+  border-color: var(--amber);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.tag.cyan {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+}
+
+.tag.emerald {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--emerald);
+}
+
+/* ==========================================================================
+   Hero Bölümü
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0 4rem;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: -120px auto auto 50%;
+  transform: translateX(-50%);
+  width: 760px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.16), rgba(56, 189, 248, 0.08) 50%, transparent 72%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  margin: 1rem 0 1rem;
+  letter-spacing: -0.03em;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #f59e0b, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-desc {
+  font-size: 1.06rem;
+  color: var(--text-muted);
+  max-width: 58ch;
+  margin-bottom: 1.75rem;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-stats li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+}
+
+.hero-stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--amber);
+}
+
+.hero-stats span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Sağdaki Küçük Etkileşimli Tahta Önizlemesi */
+
+.board-preview-card {
+  position: relative;
+}
+
+.board-bezel {
+  background: #0f172a;
+  border: 4px solid #334155;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: var(--shadow-lg);
+}
+
+.board-mini-screen {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  min-height: 290px;
+  background: linear-gradient(145deg, #0b1326, #16233d);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.mini-eta-panel {
+  background: rgba(15, 23, 42, 0.92);
+  border-right: 1px solid rgba(148, 163, 184, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+
+.mini-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, 0.24);
+}
+
+.mini-dot.amber {
+  background: #f59e0b;
+}
+
+.mini-dot.cyan {
+  margin-top: auto;
+  background: #38bdf8;
+}
+
+.mini-workspace {
+  padding: 14px;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mini-topbar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  padding-bottom: 8px;
+}
+
+.mini-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mini-widget {
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.mini-widget.wide {
+  grid-column: span 2;
+}
+
+.mini-widget p {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.board-stand {
+  width: 48%;
+  height: 12px;
+  margin: 0 auto;
+  background: linear-gradient(to bottom, #334155, #1e293b);
+  border-radius: 0 0 10px 10px;
+}
+
+/* ==========================================================================
+   Bölüm Başlıkları
+   ========================================================================== */
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.alt-surface {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.5rem;
+}
+
+.section-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  margin-bottom: 0.5rem;
+}
+
+.section-head h2 {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  margin-bottom: 0.75rem;
+}
+
+.section-head p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Canlı ETAP 23 Simülatörü
+   ========================================================================== */
+
+.sim-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.hint-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+}
+
+.sim-quick-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.etap-board {
+  display: flex;
+  min-height: 540px;
+  border-radius: 20px;
+  border: 5px solid #334155;
+  background: #0b1326;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.etap-board[data-panel-side="right"] {
+  flex-direction: row-reverse;
+}
+
+.etap-board[data-panel-side="right"] .eta-panel {
+  border-right: none;
+  border-left: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.etap-board[data-panel-side="right"] .eta-menu-popup {
+  left: auto;
+  right: 16px;
+}
+
+/* ETA Panel */
+.eta-panel {
+  width: 78px;
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.96);
+  border-right: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 25;
+}
+
+.eta-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 9px 4px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 600;
+  transition: background 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.eta-btn:hover {
+  background: rgba(148, 163, 184, 0.14);
+  color: #ffffff;
+}
+
+.eta-btn.active {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: #fbbf24;
+}
+
+.eta-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fda4af;
+}
+
+.eta-spacer {
+  flex: 1;
+}
+
+/* Masaüstü Alanı */
+.etap-desktop {
+  position: relative;
+  flex: 1;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+    radial-gradient(circle at 18% 82%, rgba(245, 158, 11, 0.14), transparent 42%),
+    #0d162c;
+  color: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+.desktop-statusbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: rgba(15, 23, 42, 0.72);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  font-size: 0.8rem;
+  z-index: 5;
+}
+
+.status-left,
+.status-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.status-chip.ok {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+}
+
+.status-muted {
+  color: #94a3b8;
+}
+
+.desktop-stage {
+  flex: 1;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.lesson-window {
+  width: min(680px, 100%);
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.45);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(30, 41, 59, 0.9);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #475569;
+}
+
+.window-dots span:first-child { background: #ef4444; }
+.window-dots span:nth-child(2) { background: #f59e0b; }
+.window-dots span:nth-child(3) { background: #22c55e; }
+
+.window-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+}
+
+.window-body {
+  padding: 22px;
+}
+
+.slide-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-bottom: 4px;
+}
+
+.lesson-slide h3 {
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.lesson-slide p {
+  margin: 0 0 16px;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.slide-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.slide-input-row input {
+  flex: 1;
+  background: #0b1120;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #f8fafc;
+  font-size: 0.92rem;
+}
+
+.grid-paper {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.geometry-hint h3 {
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.geometry-hint p {
+  color: #cbd5e1;
+  font-size: 0.92rem;
+}
+
+/* ETA Menü Açılır Pencere */
+.eta-menu-popup {
+  position: absolute;
+  top: 54px;
+  left: 16px;
+  width: min(320px, calc(100% - 32px));
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  border-radius: 14px;
+  padding: 14px;
+  z-index: 20;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.eta-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+.eta-menu-header span {
+  font-size: 0.72rem;
+  color: #94a3b8;
+}
+
+.eta-app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.eta-app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(30, 41, 59, 0.65);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.eta-app-item:hover {
+  border-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.app-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+.app-ico.amber { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+.app-ico.cyan { background: rgba(56, 189, 248, 0.22); color: #38bdf8; }
+.app-ico.emerald { background: rgba(34, 197, 94, 0.22); color: #4ade80; }
+.app-ico.violet { background: rgba(167, 139, 250, 0.22); color: #c4b5fd; }
+.app-ico.rose { background: rgba(251, 113, 133, 0.22); color: #fda4af; }
+.app-ico.slate { background: rgba(148, 163, 184, 0.22); color: #cbd5e1; }
+
+/* ETA Kalem Canvas ve Araç Çubuğu */
+.eta-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.eta-canvas.drawing-active {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.eta-canvas.whiteboard-bg {
+  background: rgba(248, 250, 252, 0.96);
+}
+
+.pen-toolbar {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.pen-colors {
+  display: flex;
+  gap: 6px;
+}
+
+.color-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--swatch);
+}
+
+.color-swatch.active {
+  border-color: #ffffff;
+  transform: scale(1.15);
+}
+
+.pen-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.pen-mode-btn {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: transparent;
+  color: #e2e8f0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.pen-mode-btn.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #0f172a;
+}
+
+.pen-mode-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: #ef4444;
+}
+
+/* Kısmi Perde */
+.curtain-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: rgba(2, 6, 23, 0.94);
+  border-bottom: 3px solid #f59e0b;
+  z-index: 18;
+  display: flex;
+  align-items: flex-end;
+}
+
+.curtain-handle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: rgba(30, 41, 59, 0.95);
+  font-size: 0.78rem;
+  color: #fbbf24;
+  cursor: ns-resize;
+}
+
+.curtain-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.curtain-btns button {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #f1f5f9;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.74rem;
+}
+
+/* Tam Karartma ve Kilit Ekranı */
+.blackout-overlay,
+.lock-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.blackout-overlay {
+  background: rgba(2, 6, 23, 0.97);
+  text-align: center;
+}
+
+.lock-overlay {
+  background: rgba(11, 17, 32, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.blackout-card p,
+.lock-card p {
+  color: #94a3b8;
+  margin: 0.5rem 0 1.2rem;
+}
+
+.lock-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 520px;
+  background: #111c33;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+/* ETA Sanal Klavye */
+.eta-keyboard {
+  position: relative;
+  z-index: 23;
+  background: rgba(15, 23, 42, 0.97);
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 10px 12px 12px;
+}
+
+.kb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+.kb-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.kb-controls button {
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+}
+
+.kb-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.kb-key {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.kb-key:hover {
+  border-color: #f59e0b;
+}
+
+.kb-key:active {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.kb-key.wide {
+  min-width: 140px;
+}
+
+.kb-key.fn {
+  min-width: 64px;
+  background: #0f172a;
+}
+
+/* ==========================================================================
+   Özellikler Kartları
+   ========================================================================== */
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+
+.feature-icon.amber { background: var(--amber-soft); color: var(--amber); }
+.feature-icon.cyan { background: var(--cyan-soft); color: var(--cyan); }
+.feature-icon.emerald { background: rgba(34, 197, 94, 0.15); color: var(--emerald); }
+.feature-icon.violet { background: rgba(167, 139, 250, 0.15); color: var(--violet); }
+.feature-icon.rose { background: rgba(251, 113, 133, 0.15); color: var(--rose); }
+.feature-icon.sky { background: rgba(56, 189, 248, 0.15); color: var(--cyan); }
+
+.feature-card h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.5rem;
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Karşılaştırma Kartları (ETAP 19 vs ETAP 23)
+   ========================================================================== */
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.compare-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.compare-card.featured {
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 18px 40px rgba(245, 158, 11, 0.08);
+}
+
+.badge-muted,
+.badge-amber {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+.badge-muted {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+.badge-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.compare-head p {
+  color: var(--text-muted);
+  margin: 0.4rem 0 0;
+}
+
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.94rem;
+}
+
+.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--emerald);
+  font-weight: 800;
+}
+
+.specs-box {
+  margin-top: auto;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Öğretmen Rehberi Sekmeleri & SSS
+   ========================================================================== */
+
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.tab-btn {
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.tab-btn.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0f172a;
+}
+
+.guide-panel {
+  max-width: 820px;
+  margin-inline: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.85rem;
+}
+
+.step-list {
+  padding-left: 1.25rem;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.step-list li {
+  color: var(--text-muted);
+}
+
+.step-list strong {
+  color: var(--text);
+}
+
+.faq-list {
+  max-width: 820px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+
+.faq-item summary {
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  color: var(--amber);
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin: 0.85rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding: 3rem 0 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-col {
+  max-width: 480px;
+}
+
+.footer-col p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-links h4 {
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.footer-links a {
+  font-size: 0.88rem;
+  color: var(--cyan);
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Mobil / Tablet Uyumluluğu
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .main-nav {
+    display: none;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .etap-board {
+    flex-direction: column !important;
+    min-height: 500px;
+  }
+
+  .eta-panel {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none !important;
+    border-left: none !important;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  }
+
+  .eta-spacer {
+    display: none;
+  }
+
+  .lock-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .kb-key {
+    min-width: 24px;
+    padding: 0 5px;
+    font-size: 0.72rem;
+  }
+
+  .kb-key.wide {
+    min-width: 90px;
+  }
+}
