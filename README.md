@@ -1,5 +1,9 @@
 # Pardus ETAP — Etkileşimli Tahta Arayüzü Tanıtım Sitesi
 
+
+(https://cagdasatasu.github.io/pardus-etap-tanitim/)
+
+
 MEB okullarında FATİH Projesi kapsamındaki etkileşimli tahtalarda kullanılan **Pardus ETAP (Etkileşimli Tahta Arayüzü Projesi)** sistemini öğretmenlere, öğrencilere ve BTR öğretmenlerine tanıtmak amacıyla hazırlanmış modern, etkileşimli statik web sitesi.
 
 ## Özellikler
